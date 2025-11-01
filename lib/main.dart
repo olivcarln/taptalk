@@ -10,11 +10,9 @@ import 'package:news_app/utils/app_colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await dotenv.load(fileName: '.env');
-  Get.put(BookmarkController()); 
-  Get.put(NewsController());
   runApp(NewsApp());
+  
 }
 
 class NewsApp extends StatelessWidget {

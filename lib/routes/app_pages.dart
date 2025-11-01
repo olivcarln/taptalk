@@ -16,11 +16,7 @@ class AppPages {
 
   static final routes = [
     GetPage(name: _Paths.SPLASH, page: () => SplashScreen()),
-    GetPage(
-      name: _Paths.HOME,
-      page: () => HomeScreen(),
-      binding: AppBindings(), 
-    ),
+    GetPage(name: _Paths.HOME, page: () => HomeScreen()),
     GetPage(name: _Paths.NEWS_DETAIL, page: () => NewsDetailScreen()),
     GetPage(name: _Paths.BOOKMARK, page: () => BookmarkScreen()),
     GetPage(name: _Paths.SEARCH, page: () => SearchScreen()),

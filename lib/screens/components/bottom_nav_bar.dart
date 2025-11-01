@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:news_app/utils/app_colors.dart';
 
-class BottomNavBar extends StatelessWidget {
+class BottomNavBar extends StatefulWidget {
   final int selectedIndex;
   final Function(int) onItemTapped;
 
@@ -13,9 +13,15 @@ class BottomNavBar extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  State<BottomNavBar> createState() => _BottomNavBarState();
+}
+
+class _BottomNavBarState extends State<BottomNavBar> {
+  int hoveredIndex = -1; // simpan index yang sedang dihover
+
+  @override
   Widget build(BuildContext context) {
     return Container(
-      // posisi & margin bawah
       margin: const EdgeInsets.only(bottom: 20),
       alignment: Alignment.bottomCenter,
       child: Container(
@@ -32,46 +38,42 @@ class BottomNavBar extends StatelessWidget {
           ],
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min, 
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
- IconButton(
-  onPressed: () {
-    onItemTapped(0);
-    Get.offAllNamed('/home');
-  },
-  icon: TweenAnimationBuilder<Color?>(
-    tween: ColorTween(
-      begin: Colors.black45,
-      end: selectedIndex == 0 ? AppColors.secondary : Colors.black45,
-    ),
-    duration: const Duration(milliseconds: 250),
-    builder: (context, color, _) => Icon(
-      Icons.home_rounded,
-      size: 30,
-      color: color,
-    ),
-  ),
-),
-const SizedBox(width: 20),
-IconButton(
-  onPressed: () {
-    onItemTapped(1);
-    Get.toNamed('/bookmark');
-  },
-  icon: TweenAnimationBuilder<Color?>(
-    tween: ColorTween(
-      begin: Colors.black45,
-      end: selectedIndex == 1 ? AppColors.secondary : Colors.black45,
-    ),
-    duration: const Duration(milliseconds: 250),
-    builder: (context, color, _) => Icon(
-      Icons.bookmark_rounded,
-      size: 30,
-      color: color,
-    ),
-  ),
-),
+            // 🔹 HOME ICON
+            IconButton(
+              onPressed: () => widget.onItemTapped(0),
+              icon: Icon(
+                Icons.home_rounded,
+                size: 30,
+                color: widget.selectedIndex == 0
+                    ? AppColors.secondary
+                    : Colors.black45,
+              ),
+              hoverColor: Colors.transparent,
+              splashColor: Colors.transparent,
+            ),
+
+            const SizedBox(width: 20),
+
+            // 🔹 BOOKMARK ICON (dengan hover)
+            MouseRegion(
+              onEnter: (_) => setState(() => hoveredIndex = 1),
+              onExit: (_) => setState(() => hoveredIndex = -1),
+              child: IconButton(
+                onPressed: () => widget.onItemTapped(1),
+                icon: Icon(
+                  Icons.bookmark_rounded,
+                  size: 30,
+                  color: (widget.selectedIndex == 1 || hoveredIndex == 1)
+                      ? AppColors.secondary
+                      : Colors.black45,
+                ),
+                hoverColor: Colors.transparent,
+                splashColor: Colors.transparent,
+              ),
+            ),
           ],
         ),
       ),

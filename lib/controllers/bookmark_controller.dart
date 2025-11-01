@@ -8,6 +8,7 @@ class BookmarkController extends GetxController {
     return bookmarks.any((a) => a.title == article.title);
   }
 
+
   bool toggleBookmark(NewsArticles article) {
     if (isBookmarked(article)) {
       bookmarks.removeWhere((a) => a.title == article.title);

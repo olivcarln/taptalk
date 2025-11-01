@@ -46,9 +46,17 @@ class NewsController extends GetxController {
   }
 
   // ✅ Navigation
-  void onItemTapped(int index) {
-    selectedIndex.value = index;
+ void onItemTapped(int index) {
+  if (selectedIndex.value == index) return; // cegah navigasi ulang
+  selectedIndex.value = index;
+
+  if (index == 0) {
+    Get.offNamed('/home');
+  } else if (index == 1) {
+    Get.offNamed('/bookmark');
   }
+}
+
 
   // ✅ Fetch berita utama
   Future<void> fetchTopHeadlines({String? category}) async {
